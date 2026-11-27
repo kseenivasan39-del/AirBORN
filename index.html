@@ -463,14 +463,16 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             padding: 8px 16px;
             border-radius: 6px;
-            min-width: 420px;
+            flex: 0 0 460px;
+            width: 460px;
             max-width: 100%;
             box-sizing: border-box;
+            overflow: hidden;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 960px) {
             .trajectory-telemetry-readout {
-                min-width: 0;
+                flex: 1 1 100%;
                 width: 100%;
             }
         }
