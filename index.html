@@ -2276,6 +2276,357 @@
             }
         }
 
+        /* =========================================================
+           AIRBORN v2.6 UI UPGRADE & AEROSPACE COCKPIT POLISH
+           ========================================================= */
+        .hero-title .red-text {
+            background: linear-gradient(135deg, #ff4d47 0%, #d82b27 55%, #a11613 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 24px rgba(216, 43, 39, 0.35));
+        }
+
+        .hero-metrics-strip {
+            border-top: 2px solid rgba(216, 43, 39, 0.75);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strip-item {
+            transition: transform 0.25s ease;
+        }
+
+        .strip-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary, .explore-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after, .explore-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+        }
+
+        .btn-primary:hover::after, .explore-btn:hover::after {
+            left: 140%;
+        }
+
+        @media (max-width: 768px) {
+            .hero-metrics-strip {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px 16px;
+                padding: 12px 16px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .hero-metrics-strip .strip-sep {
+                display: none;
+            }
+        }
+
+        .team-section,
+        .footer-section {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+
+        .gallery-item {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(216, 43, 39, 0.65);
+            box-shadow: 0 14px 35px rgba(216, 43, 39, 0.18);
+        }
+
+        /* Monthly Maintenance & System Status Strip */
+        .maintenance-strip {
+            background: linear-gradient(90deg, #09090b 0%, #111116 50%, #09090b 100%);
+            border-top: 1px solid rgba(216, 43, 39, 0.35);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .maintenance-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .maintenance-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            box-shadow: 0 0 10px #4caf50;
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        .maintenance-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .maintenance-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: #ff5252;
+            background: rgba(216, 43, 39, 0.12);
+            border: 1px solid rgba(216, 43, 39, 0.35);
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        .maintenance-items {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .maint-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .maint-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 1.3px;
+            color: rgba(255, 255, 255, 0.48);
+            text-transform: uppercase;
+        }
+
+        .maint-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        .footer-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: #81c784;
+            letter-spacing: 0.8px;
+        }
+
+        /* Interactive Pre-Flight Go/No-Go Launch Readiness Console */
+        .readiness-section {
+            background: #070709;
+            background-image: radial-gradient(rgba(216, 43, 39, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            padding: 72px 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .readiness-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            background: rgba(14, 15, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid #d82b27;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(14px);
+        }
+
+        .readiness-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .readiness-kicker {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff5252;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .readiness-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .readiness-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .readiness-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            color: #ffd54f;
+            transition: all 0.3s ease;
+        }
+
+        .readiness-status-badge.is-go {
+            background: rgba(76, 175, 80, 0.14);
+            border-color: rgba(76, 175, 80, 0.5);
+            color: #81c784;
+            box-shadow: 0 0 18px rgba(76, 175, 80, 0.25);
+        }
+
+        .btn-run-checks {
+            background: #d82b27;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-run-checks:hover {
+            background: #ef3430;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(216, 43, 39, 0.35);
+        }
+
+        .readiness-bar-wrap {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .readiness-bar-fill {
+            height: 100%;
+            width: 67%;
+            background: linear-gradient(90deg, #d82b27, #ff5252);
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+        }
+
+        .readiness-bar-fill.is-go {
+            background: linear-gradient(90deg, #2e7d32, #66bb6a);
+        }
+
+        .readiness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .check-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .check-card:hover {
+            border-color: rgba(216, 43, 39, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .check-card.checked {
+            border-color: rgba(76, 175, 80, 0.45);
+            background: rgba(76, 175, 80, 0.06);
+        }
+
+        .check-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .check-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.8px;
+        }
+
+        .check-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .check-card.checked .check-pill {
+            background: rgba(76, 175, 80, 0.2);
+            color: #81c784;
+        }
+
+        .check-meta {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.58);
+            line-height: 1.4;
+        }
+
 </style>
 
     <style>
@@ -2437,7 +2788,7 @@
             <div class="hero-hud-badges">
                 <div class="hud-badge-mission">
                     <span class="hud-radar-beacon"></span>
-                    <span class="hud-beacon-text">MISSION MK-1 &bull; STATIC FIRING STAGE</span>
+                    <span class="hud-beacon-text">MISSION MK-1 &bull; STATIC FIRING STAGE &bull; NOV 2026</span>
                 </div>
                 <div class="hud-badge-class">
                     <span>CLASS G SOLID MOTOR</span>
@@ -3762,6 +4113,56 @@
             });
         };
 
+        // Pre-Flight Go/No-Go Launch Readiness Console Logic
+        (function initReadinessConsole() {
+            const cards = document.querySelectorAll('#readiness-grid .check-card');
+            const badge = document.getElementById('readiness-badge');
+            const pctEl = document.getElementById('readiness-pct');
+            const stateEl = document.getElementById('readiness-state');
+            const barEl = document.getElementById('readiness-bar-fill');
+            const armBtn = document.getElementById('btn-run-checks');
+            if (!cards.length || !badge || !barEl || !armBtn) return;
+
+            const updateConsole = () => {
+                const total = cards.length;
+                const checkedCount = document.querySelectorAll('#readiness-grid .check-card.checked').length;
+                const pct = Math.round((checkedCount / total) * 100);
+                pctEl.textContent = pct + '%';
+                barEl.style.width = pct + '%';
+                const allGo = checkedCount === total;
+                badge.classList.toggle('is-go', allGo);
+                barEl.classList.toggle('is-go', allGo);
+                stateEl.textContent = allGo ? 'GO FOR LAUNCH' : (checkedCount >= 4 ? 'STATIC HOLD' : 'NO-GO');
+                armBtn.textContent = allGo ? 'RESET PAD HOLD' : 'ARM ALL SYSTEMS';
+            };
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const isChecked = card.classList.toggle('checked');
+                    const pill = card.querySelector('.check-pill');
+                    if (pill) pill.textContent = isChecked ? 'GO' : 'STANDBY';
+                    updateConsole();
+                });
+            });
+
+            armBtn.addEventListener('click', () => {
+                const allChecked = document.querySelectorAll('#readiness-grid .check-card.checked').length === cards.length;
+                cards.forEach((card, i) => {
+                    const targetState = !allChecked;
+                    if (!targetState && i >= 4) {
+                        card.classList.remove('checked');
+                        card.querySelector('.check-pill').textContent = 'STANDBY';
+                    } else {
+                        card.classList.add('checked');
+                        card.querySelector('.check-pill').textContent = 'GO';
+                    }
+                });
+                updateConsole();
+            });
+
+            updateConsole();
+        })();
+
     </script>
 
     <div class="process-section">
@@ -3891,6 +4292,71 @@
         </div>
     </div> <!-- End mission-section -->
 
+    <!-- Interactive Pre-Flight Launch Readiness Console -->
+    <section class="readiness-section" id="readiness-section" aria-label="Launch Readiness Go No-Go Console">
+        <div class="readiness-container">
+            <div class="readiness-top">
+                <div>
+                    <div class="readiness-kicker">FLIGHT CONTROL POLL &bull; MK-1</div>
+                    <h2 class="readiness-heading">PRE-FLIGHT GO / NO-GO CONSOLE</h2>
+                </div>
+                <div class="readiness-controls">
+                    <div class="readiness-status-badge" id="readiness-badge">
+                        <span id="readiness-pct">67%</span> &bull; <span id="readiness-state">STATIC HOLD</span>
+                    </div>
+                    <button type="button" class="btn-run-checks" id="btn-run-checks">ARM ALL SYSTEMS</button>
+                </div>
+            </div>
+            <div class="readiness-bar-wrap">
+                <div class="readiness-bar-fill" id="readiness-bar-fill"></div>
+            </div>
+            <div class="readiness-grid" id="readiness-grid">
+                <button type="button" class="check-card checked" data-check="airframe">
+                    <div class="check-card-head">
+                        <span class="check-name">AIRFRAME &amp; FINS</span>
+                        <span class="check-pill">GO</span>
+                    </div>
+                    <div class="check-meta">1.34 cal static margin &bull; 3 mm birch fillets cured</div>
+                </button>
+                <button type="button" class="check-card checked" data-check="propulsion">
+                    <div class="check-card-head">
+                        <span class="check-name">KNSB G-CLASS MOTOR</span>
+                        <span class="check-pill">GO</span>
+                    </div>
+                    <div class="check-meta">~140 N&middot;s impulse &bull; Nozzle retention verified</div>
+                </button>
+                <button type="button" class="check-card checked" data-check="avionics">
+                    <div class="check-card-head">
+                        <span class="check-name">BAROMETRIC ALTIMETER</span>
+                        <span class="check-pill">GO</span>
+                    </div>
+                    <div class="check-meta">6-DOF telemetry &amp; apogee trigger armed</div>
+                </button>
+                <button type="button" class="check-card checked" data-check="recovery">
+                    <div class="check-card-head">
+                        <span class="check-name">PARACHUTE RECOVERY</span>
+                        <span class="check-pill">GO</span>
+                    </div>
+                    <div class="check-meta">45 cm ripstop canopy &bull; Kevlar harness &lt; 6.8 m/s</div>
+                </button>
+                <button type="button" class="check-card" data-check="igniter">
+                    <div class="check-card-head">
+                        <span class="check-name">IGNITER CONTINUITY</span>
+                        <span class="check-pill">STANDBY</span>
+                    </div>
+                    <div class="check-meta">KiCad pyrotechnic relay awaiting pad key</div>
+                </button>
+                <button type="button" class="check-card" data-check="range">
+                    <div class="check-card-head">
+                        <span class="check-name">RANGE &amp; WIND CLEAR</span>
+                        <span class="check-pill">STANDBY</span>
+                    </div>
+                    <div class="check-meta">Launch rail 5&deg; tilt &bull; Surface wind &lt; 12 kt</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
     <div class="team-section" id="team-section">
         <div class="team-intro">
             <div class="team-subtitle">ENGINEERING DIVISIONS</div>
@@ -3925,11 +4391,38 @@
         </div>
     </div>
 
+    <!-- Monthly Maintenance & System Status Strip -->
+    <div class="maintenance-strip" aria-label="Monthly Maintenance Status">
+        <div class="maintenance-header">
+            <span class="maintenance-dot"></span>
+            <span class="maintenance-title">MONTHLY MAINTENANCE LOG</span>
+            <span class="maintenance-date">NOV 2026</span>
+        </div>
+        <div class="maintenance-items">
+            <div class="maint-item">
+                <span class="maint-label">AIRFRAME STABILITY</span>
+                <span class="maint-val">1.34 CAL VERIFIED</span>
+            </div>
+            <div class="maint-item">
+                <span class="maint-label">PROPULSION</span>
+                <span class="maint-val">KNSB CLASS G READY</span>
+            </div>
+            <div class="maint-item">
+                <span class="maint-label">WEB &amp; SEO</span>
+                <span class="maint-val">REV 2026.11 &bull; INDEXED</span>
+            </div>
+        </div>
+    </div>
+
     <footer class="footer-section" id="contact-section">
         <div class="footer-brand">
             <img src="assets/airborn.png" alt="AirBORN" class="footer-logo">
             <div class="footer-tagline">RISE. EXPLORE. INSPIRE.</div>
-            <div class="footer-copy">&copy; 2025 AirBORN. All rights reserved.</div>
+            <div class="footer-copy">&copy; 2026 AirBORN. All rights reserved.</div>
+            <div class="footer-status-pill">
+                <span class="maintenance-dot" style="width:6px;height:6px;"></span>
+                REV 2026.11 &bull; SYSTEM NOMINAL
+            </div>
         </div>
         
         <div class="footer-links">
@@ -3963,9 +4456,10 @@
             <div class="footer-contact-text"><a href="mailto:airbornrising@gmail.com" style="color: inherit; text-decoration: none;">airbornrising@gmail.com</a></div>
             <div class="footer-contact-text">+91 98765 43210</div>
             <div class="footer-socials">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="#"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                <a href="https://github.com/kseenivasan39-del/AirBORN" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
             </div>
             <div class="footer-origin">
                 Engineered in India. For the world.
