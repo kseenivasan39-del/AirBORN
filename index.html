@@ -2573,8 +2573,90 @@
 
         .readiness-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .readiness-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .readiness-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .launch-countdown-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(216, 43, 39, 0.06);
+            border: 1px solid rgba(216, 43, 39, 0.25);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-bottom: 22px;
+        }
+
+        .countdown-label-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .countdown-kicker {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: #ff5252;
+            text-transform: uppercase;
+        }
+
+        .countdown-date-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.8px;
+        }
+
+        .countdown-timer-boxes {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cd-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 58px;
+            padding: 8px 10px;
+            background: rgba(10, 10, 14, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+
+        .cd-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .cd-unit {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 2px;
         }
 
         .check-card {
@@ -4174,6 +4256,34 @@
             updateConsole();
         })();
 
+        // Live Launch Countdown to May 24, 2027 06:00:00 IST
+        (function initLaunchCountdown() {
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+            if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+            const targetTime = new Date('2027-05-24T06:00:00+05:30').getTime();
+            const pad = (n) => String(n).padStart(2, '0');
+
+            const tick = () => {
+                const diff = Math.max(0, targetTime - Date.now());
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(3, '0');
+                hoursEl.textContent = pad(hours);
+                minsEl.textContent = pad(mins);
+                secsEl.textContent = pad(secs);
+            };
+
+            tick();
+            setInterval(tick, 1000);
+        })();
+
     </script>
 
     <div class="process-section">
@@ -4316,6 +4426,18 @@
                         <span id="readiness-pct">67%</span> &bull; <span id="readiness-state">STATIC HOLD</span>
                     </div>
                     <button type="button" class="btn-run-checks" id="btn-run-checks">ARM ALL SYSTEMS</button>
+                </div>
+            </div>
+            <div class="launch-countdown-bar" aria-label="Launch Countdown to May 24 2027">
+                <div class="countdown-label-group">
+                    <span class="countdown-kicker">T-MINUS LAUNCH WINDOW</span>
+                    <span class="countdown-date-text">MAY 24, 2027 &bull; 06:00 IST</span>
+                </div>
+                <div class="countdown-timer-boxes" id="launch-countdown">
+                    <div class="cd-box"><span class="cd-num" id="cd-days">---</span><span class="cd-unit">DAYS</span></div>
+                    <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">HRS</span></div>
+                    <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit">MIN</span></div>
+                    <div class="cd-box"><span class="cd-num" id="cd-secs" style="color:#ff5252;">--</span><span class="cd-unit">SEC</span></div>
                 </div>
             </div>
             <div class="readiness-bar-wrap">
