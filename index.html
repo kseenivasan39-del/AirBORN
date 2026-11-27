@@ -4206,82 +4206,88 @@
             });
         };
 
-        // Pre-Flight Go/No-Go Launch Readiness Console Logic
-        (function initReadinessConsole() {
-            const cards = document.querySelectorAll('#readiness-grid .check-card');
-            const badge = document.getElementById('readiness-badge');
-            const pctEl = document.getElementById('readiness-pct');
-            const stateEl = document.getElementById('readiness-state');
-            const barEl = document.getElementById('readiness-bar-fill');
-            const armBtn = document.getElementById('btn-run-checks');
-            if (!cards.length || !badge || !barEl || !armBtn) return;
+        // Pre-Flight Go/No-Go Launch Readiness Console & Live Countdown (runs after DOM ready)
+        (function initReadinessAndCountdown() {
+            const run = () => {
+                const cards = document.querySelectorAll('#readiness-grid .check-card');
+                const badge = document.getElementById('readiness-badge');
+                const pctEl = document.getElementById('readiness-pct');
+                const stateEl = document.getElementById('readiness-state');
+                const barEl = document.getElementById('readiness-bar-fill');
+                const armBtn = document.getElementById('btn-run-checks');
 
-            const updateConsole = () => {
-                const total = cards.length;
-                const checkedCount = document.querySelectorAll('#readiness-grid .check-card.checked').length;
-                const pct = Math.round((checkedCount / total) * 100);
-                pctEl.textContent = pct + '%';
-                barEl.style.width = pct + '%';
-                const allGo = checkedCount === total;
-                badge.classList.toggle('is-go', allGo);
-                barEl.classList.toggle('is-go', allGo);
-                stateEl.textContent = allGo ? 'GO FOR LAUNCH' : (checkedCount >= 4 ? 'STATIC HOLD' : 'NO-GO');
-                armBtn.textContent = allGo ? 'RESET PAD HOLD' : 'ARM ALL SYSTEMS';
-            };
+                if (cards.length && badge && barEl && armBtn) {
+                    const updateConsole = () => {
+                        const total = cards.length;
+                        const checkedCount = document.querySelectorAll('#readiness-grid .check-card.checked').length;
+                        const pct = Math.round((checkedCount / total) * 100);
+                        pctEl.textContent = pct + '%';
+                        barEl.style.width = pct + '%';
+                        const allGo = checkedCount === total;
+                        badge.classList.toggle('is-go', allGo);
+                        barEl.classList.toggle('is-go', allGo);
+                        stateEl.textContent = allGo ? 'GO FOR LAUNCH' : (checkedCount >= 4 ? 'STATIC HOLD' : 'NO-GO');
+                        armBtn.textContent = allGo ? 'RESET PAD HOLD' : 'ARM ALL SYSTEMS';
+                    };
 
-            cards.forEach(card => {
-                card.addEventListener('click', () => {
-                    const isChecked = card.classList.toggle('checked');
-                    const pill = card.querySelector('.check-pill');
-                    if (pill) pill.textContent = isChecked ? 'GO' : 'STANDBY';
+                    cards.forEach(card => {
+                        card.addEventListener('click', () => {
+                            const isChecked = card.classList.toggle('checked');
+                            const pill = card.querySelector('.check-pill');
+                            if (pill) pill.textContent = isChecked ? 'GO' : 'STANDBY';
+                            updateConsole();
+                        });
+                    });
+
+                    armBtn.addEventListener('click', () => {
+                        const allChecked = document.querySelectorAll('#readiness-grid .check-card.checked').length === cards.length;
+                        cards.forEach((card, i) => {
+                            const targetState = !allChecked;
+                            if (!targetState && i >= 4) {
+                                card.classList.remove('checked');
+                                card.querySelector('.check-pill').textContent = 'STANDBY';
+                            } else {
+                                card.classList.add('checked');
+                                card.querySelector('.check-pill').textContent = 'GO';
+                            }
+                        });
+                        updateConsole();
+                    });
+
                     updateConsole();
-                });
-            });
+                }
 
-            armBtn.addEventListener('click', () => {
-                const allChecked = document.querySelectorAll('#readiness-grid .check-card.checked').length === cards.length;
-                cards.forEach((card, i) => {
-                    const targetState = !allChecked;
-                    if (!targetState && i >= 4) {
-                        card.classList.remove('checked');
-                        card.querySelector('.check-pill').textContent = 'STANDBY';
-                    } else {
-                        card.classList.add('checked');
-                        card.querySelector('.check-pill').textContent = 'GO';
-                    }
-                });
-                updateConsole();
-            });
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minsEl = document.getElementById('cd-mins');
+                const secsEl = document.getElementById('cd-secs');
+                if (daysEl && hoursEl && minsEl && secsEl) {
+                    const targetTime = new Date('2027-05-24T11:15:00+05:30').getTime();
+                    const pad = (n) => String(n).padStart(2, '0');
 
-            updateConsole();
-        })();
+                    const tick = () => {
+                        const diff = Math.max(0, targetTime - Date.now());
+                        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                        const mins = Math.floor((diff / (1000 * 60)) % 60);
+                        const secs = Math.floor((diff / 1000) % 60);
 
-        // Live Launch Countdown to May 24, 2027 06:00:00 IST
-        (function initLaunchCountdown() {
-            const daysEl = document.getElementById('cd-days');
-            const hoursEl = document.getElementById('cd-hours');
-            const minsEl = document.getElementById('cd-mins');
-            const secsEl = document.getElementById('cd-secs');
-            if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+                        daysEl.textContent = String(days).padStart(3, '0');
+                        hoursEl.textContent = pad(hours);
+                        minsEl.textContent = pad(mins);
+                        secsEl.textContent = pad(secs);
+                    };
 
-            const targetTime = new Date('2027-05-24T06:00:00+05:30').getTime();
-            const pad = (n) => String(n).padStart(2, '0');
-
-            const tick = () => {
-                const diff = Math.max(0, targetTime - Date.now());
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const mins = Math.floor((diff / (1000 * 60)) % 60);
-                const secs = Math.floor((diff / 1000) % 60);
-
-                daysEl.textContent = String(days).padStart(3, '0');
-                hoursEl.textContent = pad(hours);
-                minsEl.textContent = pad(mins);
-                secsEl.textContent = pad(secs);
+                    tick();
+                    setInterval(tick, 1000);
+                }
             };
 
-            tick();
-            setInterval(tick, 1000);
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', run);
+            } else {
+                run();
+            }
         })();
 
     </script>
@@ -4431,7 +4437,7 @@
             <div class="launch-countdown-bar" aria-label="Launch Countdown to May 24 2027">
                 <div class="countdown-label-group">
                     <span class="countdown-kicker">T-MINUS LAUNCH WINDOW</span>
-                    <span class="countdown-date-text">MAY 24, 2027 &bull; 06:00 IST</span>
+                    <span class="countdown-date-text">MAY 24, 2027 &bull; 11:15 AM IST</span>
                 </div>
                 <div class="countdown-timer-boxes" id="launch-countdown">
                     <div class="cd-box"><span class="cd-num" id="cd-days">---</span><span class="cd-unit">DAYS</span></div>
