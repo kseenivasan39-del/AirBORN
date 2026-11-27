@@ -463,6 +463,16 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             padding: 8px 16px;
             border-radius: 6px;
+            min-width: 420px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .trajectory-telemetry-readout {
+                min-width: 0;
+                width: 100%;
+            }
         }
 
         .readout-label {
@@ -471,6 +481,7 @@
             font-weight: 700;
             letter-spacing: 1.5px;
             font-family: 'Space Grotesk', sans-serif;
+            flex-shrink: 0;
         }
 
         .readout-val {
@@ -479,6 +490,9 @@
             font-weight: 600;
             font-family: 'JetBrains Mono', 'Rajdhani', monospace;
             letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .trajectory-svg-container {
@@ -494,13 +508,15 @@
 
         .graph-node {
             cursor: pointer;
-            transition: transform 0.2s ease;
+        }
+
+        .graph-node circle {
+            transition: stroke-width 0.18s ease, fill 0.18s ease;
         }
 
         .graph-node:hover circle {
-            r: 8;
-            stroke-width: 3.5;
-            filter: drop-shadow(0 0 8px #d82b27);
+            stroke-width: 4;
+            fill: #ff5252;
         }
 
         /* Sound FX Toggle Button */
